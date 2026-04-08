@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | CampusShelf</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">CS</span>
+          <span>CampusShelf</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/seller" id="nav-seller" class="hidden">Seller Dashboard</a>
+          <a href="/admin" id="nav-admin" class="active">Admin Panel</a>
+          <span id="nav-auth"></span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <h1 class="page-title">Admin Control Center</h1>
+            <p class="page-subtitle">Review seller trust requests, monitor growth, and keep the marketplace credible.</p>
+          </div>
+        </div>
+
+        <div id="admin-metrics" class="stats-grid"></div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>Verification Requests</h2>
+          </div>
+          <div id="verification-requests" class="request-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/admin.js"></script>
+  </body>
+</html>

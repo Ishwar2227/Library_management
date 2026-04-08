@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusShelf | Second-Hand Book Marketplace</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">CS</span>
+          <span>CampusShelf</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/" class="active">Home</a>
+          <a href="/seller" id="nav-seller" class="hidden">Seller Dashboard</a>
+          <a href="/admin" id="nav-admin" class="hidden">Admin Panel</a>
+          <span id="nav-auth"></span>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-panel">
+            <span class="eyebrow">Student-friendly resale platform</span>
+            <h1>Buy semester books from your own campus, faster.</h1>
+            <p>
+              CampusShelf helps buyers discover affordable second-hand textbooks and lets verified sellers list books with
+              trust, ratings, and direct WhatsApp contact.
+            </p>
+            <div class="hero-stats">
+              <div class="stat">
+                <strong>1-click</strong>
+                <span>seller contact flow</span>
+              </div>
+              <div class="stat">
+                <strong>Verified</strong>
+                <span>student seller system</span>
+              </div>
+              <div class="stat">
+                <strong>Live</strong>
+                <span>search and price filtering</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-stack">
+            <div class="hero-panel quick-note">
+              <h3>For Sellers</h3>
+              <p class="muted">Apply with your college email or ID card, get approved by admin, and launch your own mini storefront.</p>
+              <a class="btn btn-primary" href="/seller">Open Seller Dashboard</a>
+            </div>
+            <div class="hero-panel quick-note">
+              <h3>For Admins</h3>
+              <p class="muted">Review verification requests, manage platform trust, and grow a high-signal marketplace community.</p>
+              <a class="btn btn-secondary" href="/admin">Go to Admin Panel</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="shell">
+          <div class="section-head">
+            <div>
+              <h2>Explore Listings</h2>
+              <p class="muted">Search by title, then narrow down by branch, semester, and price.</p>
+            </div>
+          </div>
+          <div class="filters-layout">
+            <aside class="filter-card">
+              <form id="filter-form" class="form-grid">
+                <div class="input-group">
+                  <label for="search">Search book name</label>
+                  <input id="search" name="search" placeholder="Data Structures, DBMS, Physics...">
+                </div>
+                <div class="input-group">
+                  <label for="branch-filter">Branch</label>
+                  <select id="branch-filter" name="branch">
+                    <option value="">All branches</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="semester">Semester</label>
+                  <select id="semester" name="semester">
+                    <option value="">All semesters</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                  </select>
+                </div>
+                <div class="split-2">
+                  <div class="input-group">
+                    <label for="minPrice">Min price</label>
+                    <input id="minPrice" type="number" name="minPrice" min="0" placeholder="0">
+                  </div>
+                  <div class="input-group">
+                    <label for="maxPrice">Max price</label>
+                    <input id="maxPrice" type="number" name="maxPrice" min="0" placeholder="2000">
+                  </div>
+                </div>
+              </form>
+            </aside>
+            <div id="books-grid" class="book-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell">CampusShelf MVP for college communities.</div>
+    </footer>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

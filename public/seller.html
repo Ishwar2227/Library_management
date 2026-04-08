@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | CampusShelf</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">CS</span>
+          <span>CampusShelf</span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/seller" class="active" id="nav-seller">Seller Dashboard</a>
+          <a href="/admin" id="nav-admin" class="hidden">Admin Panel</a>
+          <span id="nav-auth"></span>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="shell">
+        <div id="seller-gate" class="dashboard-layout">
+          <div class="hero-panel">
+            <span class="eyebrow">Seller verification required</span>
+            <h1 class="page-title">Unlock selling by verifying your student identity.</h1>
+            <p class="page-subtitle">Submit your request through college email confirmation or an ID card upload. Admin approval activates seller access.</p>
+          </div>
+          <div class="dashboard-card">
+            <h2>Apply for Seller Verification</h2>
+            <form id="verification-form" class="form-grid" enctype="multipart/form-data">
+              <div class="input-group">
+                <label for="method">Verification method</label>
+                <select id="method" name="method" required>
+                  <option value="email">College email</option>
+                  <option value="id_card">College ID card</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="whatsappNumber">WhatsApp number</label>
+                <input id="whatsappNumber" name="whatsappNumber" placeholder="91XXXXXXXXXX">
+              </div>
+              <div class="input-group">
+                <label for="idCardImage">ID card image</label>
+                <input id="idCardImage" name="idCardImage" type="file" accept="image/*">
+              </div>
+              <div class="input-group">
+                <label for="notes">Notes for admin</label>
+                <textarea id="notes" name="notes" placeholder="Add any details that help the admin verify you."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Submit request</button>
+            </form>
+            <div id="verification-message" class="message-box hidden"></div>
+          </div>
+        </div>
+
+        <div id="seller-dashboard" class="hidden">
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Seller Dashboard</h1>
+              <p class="page-subtitle">Launch listings, track reviews, and manage your verified seller presence.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat"><strong id="stat-books">0</strong><span>Total listings</span></div>
+            <div class="stat"><strong id="stat-rating">0</strong><span>Average rating</span></div>
+            <div class="stat"><strong id="stat-reviews">0</strong><span>Buyer reviews</span></div>
+          </div>
+
+          <section class="section">
+            <div class="dashboard-card">
+              <h2>Add a Book</h2>
+              <form id="book-form" class="form-grid" enctype="multipart/form-data">
+                <div class="split-2">
+                  <div class="input-group">
+                    <label for="title">Book title</label>
+                    <input id="title" name="title" required>
+                  </div>
+                  <div class="input-group">
+                    <label for="author">Author</label>
+                    <input id="author" name="author">
+                  </div>
+                </div>
+                <div class="split-3">
+                  <div class="input-group">
+                    <label for="book-branch">Branch</label>
+                    <select id="book-branch" name="branch" required>
+                      <option value="">Select branch</option>
+                    </select>
+                  </div>
+                  <div class="input-group">
+                    <label for="semester">Semester</label>
+                    <input id="semester" name="semester" type="number" min="1" max="12" required>
+                  </div>
+                  <div class="input-group">
+                    <label for="price">Price</label>
+                    <input id="price" name="price" type="number" min="0" required>
+                  </div>
+                </div>
+                <div class="split-2">
+                  <div class="input-group">
+                    <label for="condition">Condition</label>
+                    <select id="condition" name="condition" required>
+                      <option value="New">New</option>
+                      <option value="Good">Good</option>
+                      <option value="Old">Old</option>
+                    </select>
+                  </div>
+                  <div class="input-group">
+                    <label for="image">Book image</label>
+                    <input id="image" name="image" type="file" accept="image/*">
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="description">Description</label>
+                  <textarea id="description" name="description" placeholder="Mention edition, highlights, or any issues."></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Publish Listing</button>
+              </form>
+              <div id="dashboard-message" class="message-box hidden"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Your Listings</h2>
+            </div>
+            <div id="my-books" class="book-grid"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Recent Ratings</h2>
+            </div>
+            <div id="seller-ratings" class="rating-grid"></div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Verification History</h2>
+            </div>
+            <div id="verification-history" class="request-grid"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="/assets/js/api.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/seller.js"></script>
+  </body>
+</html>
